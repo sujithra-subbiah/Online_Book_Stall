@@ -1,0 +1,119 @@
+{% extends "menu.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Services - Online Bookstore</title>
+    <style>
+        body 
+        {
+           background-color:#f4f4f9;
+           margin:1px;
+           border-radius: 15px;
+        }
+        header {
+            background-color: #bbbeb2;
+            color:red;
+            padding: 10px 20px;
+            text-align: center;
+        }
+       .container
+       {
+           padding: 20px;
+        }
+       .gift-category {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+       .gift-item {
+            background-color: white;
+            border: 1px solid #ddd;
+            border: 20px solid black;
+            border-radius: 5px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .gift-item img {
+            width: 100%;
+            border-bottom: 1px solid #ddd;
+        }
+        .gift-item h3 {
+            margin: 15px 0;
+            font-size: 1.2em;
+        }
+       .gift-item p {
+            color: #555;
+            padding: 0 10px;
+        }
+       .gift-item button {
+            margin: 15px 0;
+            background-color:black ;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+       .gift-item button:hover {
+            background-color:red;
+        }
+        h1{
+            text-align: center;
+            font-weight: 4000;
+            font-style: italic;
+            padding-top: 25px;
+            padding-bottom:25px;
+            color:black;
+        }
+        p{
+            color:black;
+            font-size:20px;
+        }
+        #img
+        {
+            margin-left: 30%; 
+            margin-right: 30%;
+            border-radius: 150px;
+            padding-inline-start: 30px; 
+        }
+        #i1
+{
+    position:absolute;
+    right:93%;
+    height:85px;
+    width:83px;
+    border-radius:180px;
+    top:8.8%;
+
+}
+    </style>
+</head>
+<body>
+    <header>
+<header>
+      <h1>Gift Service-Online Book Shop</h1>
+    </div>
+    <div class="container">
+        <h2>Select the Perfect Gift</h2>
+        <p> Browse and choose hundreds of titles, books and stationery gift items.</p>
+        <div class="gift-category">
+<div class="gift-item">
+                <h3>Books</h3>
+<p>A variety of genres to suit every reader's taste.</p>
+                <button>Add to Gift</button>
+            </div>
+            <div class="gift-item">
+                <h3>Stationery</h3>
+                <p>Beautiful notebooks, pens, and other stationery essentials.</p>
+<button>Add to Gift</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

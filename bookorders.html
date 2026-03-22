@@ -1,0 +1,198 @@
+{% extends "menu.html" %}
+{% block content %}
+{% load static %}
+<html>
+<head>
+    <title>To Order</title>
+</head>
+<body>
+<style>
+    body 
+        {
+           background-color:#f4f4f9;
+           margin:5px;
+           border-radius: 15px;
+        }
+    label
+    {
+        color:black;
+    }
+    h2
+    {
+       color:red;
+       text-align:center;
+    }
+    p
+    {
+       color:black;
+       text-align:center;
+    }
+    #i1
+    {
+      position:absolute;
+      right:93%;
+      height:85px;
+      width:83px;
+      border-radius:180px;
+      top:8.8%;
+
+    }
+    h1{ 
+        text-align: center;
+            font-weight: 4000;
+            font-style: italic;
+            padding-top: 25px;
+            padding-bottom:25px;
+            color:black;
+    }
+    form {
+    background-color: red(184, 211, 211);
+    border: 2px solid red;
+    padding: 40px;
+    width: 600px;
+    margin: 50px auto;
+    border-radius: 50px;
+    position: relative;
+    z-index: 2;
+}
+    #orderForm 
+        {
+            display: none;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 300px;
+            background-color: red;
+         }
+         .button 
+         {
+            background-color:red;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            padding-left: 50%;
+        }
+         .button:hover 
+        {
+            background-color:blue;
+        }
+        img{
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        p{
+            text-align: center;
+        }
+        img{
+            border:15%;
+            width: 10%;
+            max-width: 100px; 
+            height: 10%; 
+            border: 5px solid red; 
+            border-radius: 10px;
+            margin: 20px auto;
+            display: block;
+            background-color:#f4f4f9;
+            outline: none;
+        }
+        label{
+            background-color: red;
+            padding: auto;
+        }
+        #f2
+        {
+            background-color: red;
+            padding: auto;
+        }
+</style>
+    <h2>Buy a book on online</h2>
+<form id="f2">
+    <br><label for="text">TO CHOOSE A TAMIL BOOK:</label>
+    <input id="text" placeholder="Click Here>>>"  list="tamilbooks">
+    <datalist id="tamilbooks">
+        <option value="பெரிய கதை "></option>
+        <option value="திருக்குறள்"></option>
+        <option value="சித்ரா"></option>
+        <option value="மூலம்"></option>
+        <option value="என் கடிதம்"></option>
+        <option value="பெரிய கதை"></option>
+        <option value="திருக்குறள் "></option>
+        <option value="சித்ரா"></option>
+        <option value="மூலம்"></option>
+        <option value="என் கடிதம்"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A ENGLISH BOOK:</label>
+    <input id="text" placeholder="Click Here>>>" list="englishbooks">
+    <datalist id="englishbooks">
+        <option value="The Great Gatsby"></option>
+        <option value="1984"></option>
+        <option value="To Kill a Mockingbird"></option>
+        <option value="One Hundred Years of Solitude"></option>
+        <option value="Pride and Prejudice"></option>
+        <option value="Harry Potter and the Sorcerer's Stone"></option>
+        <option value="The Catcher in the Rye"></option>
+        <option value="Lord of the Flies"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A SPANISH BOOK:</label>
+    <input id="text" placeholder="Click Here>>>" list="spanishbooks">
+    <datalist id="spanishbooks">
+        <option value="Don Quijote de la Mancha"></option>
+        <option value="Cien años de soledad"></option>
+        <option value="La casa de los espíritus"></option>
+        <option value="El amor en los tiempos del cólera"></option>
+        <option value="Bodas de sangre"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A FRENCH BOOK:</label>
+    <input id="text" placeholder="Click Here>>>" list="frenchbooks">
+    <datalist id="frenchbooks">
+        <option value="Le Petit Prince"></option>
+        <option value="L'Étranger"></option>
+        <option value="Madame Bovary"></option>
+        <option value="Les Misérables"></option>
+        <option value="Candide"></option>
+    </datalist>    
+    <br><br><br>
+    <label for="text">TO CHOOSE A HINDI BOOK:</label>
+    <input id="text" placeholder="Click Here>>>" list="hindibooks">
+    <datalist id="hindibooks">
+        <option value="गोदान (Godaan)"></option>
+        <option value="गबन (Gaban)"></option>
+        <option value="मधुशाला (Madhushala)"></option>
+        <option value="राग दरबारी (Raag Darbari)"></option>
+        <option value="कामायनी (Kamayani)"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A THAI BOOK:</label>
+    <input id="text" placeholder="Click Here>>>" list="thaibooks">
+    <datalist id="thaibooks">
+        <option value=">เงาสีขาว (White Shadow)"></option>
+        <option value="กามนิต (Kamanita)"></option>
+        <option value="สี่แผ่นดิน (Four Reigns)"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A KANADA BOOK:</label>
+    <input id="text" placeholder="Click Here>>>" list="kanadabooks">
+    <datalist id="kanadabooks">
+        <option value="ಭೀಮನೇ (Bheemané)"></option>
+        <option value=">ಮಧುರಕವಿ (Madhurakavi)"></option>
+        <option value="ರಂಗನಾಯಕ (Ranganayaka)"></option>
+        <option value="ಭಾರತೀಯ ಗೀತಾ (Bharatiya Geeta)"></option>
+        <option value="ಪಟವಿಧ್ವಂಸ (Patavidhwamsa)"></option>
+    </datalist>
+  <br><br>
+<h3><b>THANK YOU!.....</b></h3>
+</div>
+</form>
+</body>
+</html>
+{% endblock %}
+
+
+

@@ -1,0 +1,203 @@
+{% extends "menu.html" %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Store Offers</title>
+
+<h4>OFFERS!!!</h4>
+
+<style>
+        body 
+        {
+           background-color:#E6F7FF;
+           margin:1px;
+           border-radius: 15px;
+        }
+        .container 
+        {
+           max-width: 800px;
+           margin: 0 auto;
+           background-color: white;
+           border: 2px solid blue; 
+        }
+        h1 
+        {
+           text-align: center;
+           font-weight: 4000;
+           font-style: italic;
+           padding-top: 25px;
+           padding-bottom:25px;
+           color:black;
+           background-color: white;
+        }
+        h2
+        {
+          text-align: center; 
+          color:black;
+        }
+        .book 
+        {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 2%;
+            border-right: 2%;
+            border: 3px solid black;
+            border-top-style: dotted;
+            border-bottom-style: dotted;
+            border-radius: 5px;
+        }
+        .book h2 
+        {
+            margin: 0;
+        }
+        .discount 
+        {
+            color:black;
+            font-weight: bold;
+            background-color: white;
+            border: 2px solid blue; 
+        }
+        #i1
+        {
+            position:absolute;
+            right:93%;
+            height:85px;
+            width:83px;
+            border-radius:180px;
+            top:8.8%;
+        }
+        .close-btn 
+        {
+              position: absolute;
+              top: 180px;
+              right:400px;
+              background-color:white;
+              border: none;
+              border-radius: 50%;
+              width: 25px;
+              height: 25px;
+              cursor: pointer;
+              font-size: 20px;
+              text-align:center;
+              color:black;
+              display:flex;
+              justify-content:center;
+              align-items:center;
+
+
+        }
+        .close-btn:hover
+        {
+              background-color: blue;
+              transform: scale(1.2);
+        }
+        .close-btn:focus
+        {
+              outline: none;
+        }
+        .video
+        {
+            position: fixed;
+            top:42px;
+            left:0;
+            width:100%;
+            height:calc(100% - 42px);
+            object-fit:cover;
+            z-index:-1;
+        }
+        #open
+          {
+              position: absolute; 
+              top: 0px;           
+              right: 2px;         
+              background-color:blue; 
+              color: black;       
+              padding: 10px 10px;  
+              border: none;
+              border-radius: 5px;  
+              text-decoration: none; 
+              font-weight: bold;  
+              transition: transform 0.2s; 
+          }
+
+          #open:hover 
+          {
+               background-color: white; 
+               transform: scale(1.1);     
+          }
+          h4{
+            text-align: center;
+            color:blue;
+          }
+          /* Close Button */
+.close-btn{
+    position:absolute;
+   top:12px;
+    right:12px;
+    background:white;
+    border:none;
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    font-size:20px;
+    cursor:pointer;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.close-btn:hover{
+    background:blue;
+    color:white;
+}
+
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Books Available - 10% Discount!</h1>
+
+<div class="book">
+<h2>Tamil Book</h2>
+<span class="discount">10% Off</span>
+</div>
+<div class="book">
+
+<h2>English Book</h2>
+<span class="discount">10% Off</span>
+</div>
+<div class="book">
+
+<h2>Spanish Book</h2>
+<span class="discount">10% Off</span>
+</div>
+<div class="book">
+
+<h2>French Book</h2>
+<span class="discount">10% Off</span>
+</div>
+<div class="book">
+
+<h2>Hindi Book</h2>
+<span class="discount">10% Off</span>
+</div>
+<div class="book">
+
+<h2>Thai Book</h2>
+<span class="discount">10% Off</span>
+</div>
+<div class="book">
+
+<h2>Kannada Book</h2>
+<span class="discount">10% Off</span>
+</div>
+</div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,160 @@
+<html>
+{% load static %}
+<head>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background-color:#E6F7FF;
+}
+
+/* Title */
+h2{
+    text-align:center;
+    margin-top:10px;
+}
+
+/* Navbar */
+.nav-tabs{
+    justify-content:flex-end;
+}
+
+/* Logo */
+#i1{
+    position:absolute;
+    left:10px;
+    top:8px;
+    height:70px;
+    width:70px;
+    border-radius:50%;
+}
+
+/* Video container */
+.video-container{
+    position:relative; /* important for close button positioning */
+    width:60%;
+    max-width:800px;
+    margin:40px auto;
+    border:2px solid blue;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+/* Video */
+.video-bg{
+    width:100%;
+    height:auto;
+    display:block;
+}
+
+
+/* Close Button */
+.close-btn{
+    position:absolute;
+   top:12px;
+    right:12px;
+    background:white;
+    border:none;
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    font-size:20px;
+    cursor:pointer;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.close-btn:hover{
+    background:blue;
+    color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<ul class="nav nav-tabs">
+
+<li class="nav-item">
+<a class="nav-link active" href="http://127.0.0.1:8000">Home Page 🏠</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="http://127.0.0.1:8000/about">About Us 💡</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="http://127.0.0.1:8000/booksales">Book Sales 💰</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="http://127.0.0.1:8000/stationery">Stationery Things ✏</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="http://127.0.0.1:8000/offers">Offers 🏷</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="http://127.0.0.1:8000/orderhere">Order Here 🛍</a>
+</li>
+
+</ul>
+
+<!-- Logo -->
+<img id="i1" src="{% static 'BS.jpg' %}">
+
+<h2>Online Book Stall</h2>
+
+<!-- Video Section -->
+<div id="videoContainer" class="video-container">
+
+<button class="close-btn" onclick="closeVideo()">×</button>
+
+<video autoplay muted loop id="video-bg" class="video-bg">
+<source src="{% static 'buybook.mp4' %}" type="video/mp4">
+</video>
+
+</div>
+
+<script>
+
+const videos = [
+"{% static 'buybook.mp4' %}",
+"{% static 'donevideo.mp4' %}",
+"{% static 'buybooks.mp4' %}",
+"{% static 'bookshow.mp4' %}",
+"{% static 'book.mp4' %}"
+];
+
+let currentVideo = 0;
+
+const videoElement = document.getElementById("video-bg");
+
+function changeVideo(){
+    currentVideo = (currentVideo + 1) % videos.length;
+    videoElement.src = videos[currentVideo];
+    videoElement.load();
+    videoElement.play();
+}
+
+// 5 seconds interval
+setInterval(changeVideo, 5000);
+
+function closeVideo(){
+    document.getElementById("videoContainer").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
+
+{% block content %}
+{% endblock %}

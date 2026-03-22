@@ -1,0 +1,340 @@
+{% extends "menu.html" %}
+{% block content %}
+{% load static %}
+<html>
+<head>
+    <title>To Order</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <h4>TO ORDER NOW.</h4>
+</head>
+
+<body>
+<style>
+    body 
+    {
+            background-color:#E6F7FF;
+            margin:5px;
+            border-radius: 15px;
+    }
+    label
+    {
+            color:blue;
+    }
+    h2
+    {
+            color:black;
+            text-align:center;
+    }
+    p
+    {
+            color:#4E342E;
+            text-align:center;
+    }
+    #i1
+    {
+            position:absolute;
+            right:93%;
+            height:85px;
+            width:83px;
+            border-radius:180px;
+            top:8.8%;
+
+    }
+    h1
+    { 
+            text-align: center;
+            color:Burnt Orange;
+    }
+    form 
+    {
+            background-color: red(184, 211, 211);
+            border: 2px solid white;
+            padding: 40px;
+            width: 600px;
+            margin: 50px auto;
+            border-radius: 50px;
+            position: relative;
+            z-index: 2;
+            border: 2px solid blue; 
+
+    }
+    #orderForm 
+    {
+            display: none;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 300px;
+            background-color: white;
+    }
+    .close-btn 
+    {
+            position: absolute;
+            top: 180px;
+            right:400px;
+            background-color:white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 20px;
+            text-align:center;
+            color:black;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+
+    }
+    .close-btn:hover
+    {
+            background-color: blue;
+            transform: scale(1.2);
+    }
+    .close-btn:focus
+    {
+            outline: none;
+    }
+    img
+    {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+    }
+    p
+    {
+            text-align: center;
+    }
+    img
+    {
+            border:15%;
+            width: 10%;
+            max-width: 100px; 
+            height: 10%; 
+            border: 5px solid white; 
+            border-radius: 10px;
+            margin: 20px auto;
+            display: block;
+            background-color:#f4f4f9;
+            outline: none;
+    }
+    label
+    {
+            background-color: white;
+            padding: auto;
+    }
+    #f2
+    {
+            background-color: white;
+            padding: auto;
+    }
+    h3
+    {
+            text-align: center;
+            color:blue;
+    }
+    h4{
+            text-align: center;
+            color:blue;
+          }
+    .video
+    {
+            position: fixed;
+            top:42px;
+            left:0;
+            width:100%;
+            height:calc(100% - 42px);
+            object-fit:cover;
+            z-index:-1;
+    }
+          h6{
+            text-align: center;
+          }
+          /* Close Button */
+.close-btn{
+    position:absolute;
+   top:12px;
+    right:12px;
+    background:white;
+    border:none;
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    font-size:20px;
+    cursor:pointer;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.close-btn:hover{
+    background:blue;
+    color:white;
+}
+
+</style>
+    <h2>Buy a book on online</h2>
+<form id="f2" method="POST">
+    {% csrf_token %}
+    <br>
+    <label for="text">TO CHOOSE A TAMIL BOOK:</label>
+    <input type="text" placeholder="Click Here>>>"  list="tamilbooks" name="Tamil" >
+    <datalist id="tamilbooks">
+        <option value="பெரிய கதை "></option>
+        <option value="திருக்குறள்"></option>
+        <option value="சித்ரா"></option>
+        <option value="மூலம்"></option>
+        <option value="என் கடிதம்"></option>
+        <option value="பெரிய கதை"></option>
+        <option value="திருக்குறள் "></option>
+        <option value="சித்ரா"></option>
+        <option value="மூலம்"></option>
+        <option value="என் கடிதம்"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A ENGLISH BOOK:</label>
+    <input type="text" placeholder="Click Here>>>" list="englishbooks" name="English" >
+    <datalist id="englishbooks">
+        <option value="The Great Gatsby"></option>
+        <option value="1984"></option>
+        <option value="To Kill a Mockingbird"></option>
+        <option value="One Hundred Years of Solitude"></option>
+        <option value="Pride and Prejudice"></option>
+        <option value="Harry Potter and the Sorcerer's Stone"></option>
+        <option value="The Catcher in the Rye"></option>
+        <option value="Lord of the Flies"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A SPANISH BOOK:</label>
+    <input type="text" placeholder="Click Here>>>" list="spanishbooks" name="Spanish" >
+    <datalist id="spanishbooks">
+        <option value="Don Quijote de la Mancha"></option>
+        <option value="Cien años de soledad"></option>
+        <option value="La casa de los espíritus"></option>
+        <option value="El amor en los tiempos del cólera"></option>
+        <option value="Bodas de sangre"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A FRENCH BOOK:</label>
+    <input type="text" placeholder="Click Here>>>" list="frenchbooks" name="French" >
+    <datalist id="frenchbooks">
+        <option value="Le Petit Prince"></option>
+        <option value="L'Étranger"></option>
+        <option value="Madame Bovary"></option>
+        <option value="Les Misérables"></option>
+        <option value="Candide"></option>
+    </datalist>    
+    <br><br><br>
+    <label for="text">TO CHOOSE A HINDI BOOK:</label>
+    <input type="text" placeholder="Click Here>>>" list="hindibooks" name="Hindi">
+    <datalist id="hindibooks">
+        <option value="गोदान (Godaan)"></option>
+        <option value="गबन (Gaban)"></option>
+        <option value="मधुशाला (Madhushala)"></option>
+        <option value="राग दरबारी (Raag Darbari)"></option>
+        <option value="कामायनी (Kamayani)"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A THAI BOOK:</label>
+    <input type="text" placeholder="Click Here>>>" list="thaibooks" name="Thai">
+    <datalist id="thaibooks">
+        <option value=">เงาสีขาว (White Shadow)"></option>
+        <option value="กามนิต (Kamanita)"></option>
+        <option value="สี่แผ่นดิน (Four Reigns)"></option>
+    </datalist>
+    <br><br><br>
+    <label for="text">TO CHOOSE A KANADA BOOK:</label>
+    <input type="text" placeholder="Click Here>>>" list="kanadabooks" name="Kanada">
+    <datalist type="kanadabooks">
+        <option value="ಭೀಮನೇ (Bheemané)"></option>
+        <option value=">ಮಧುರಕವಿ (Madhurakavi)"></option>
+        <option value="ರಂಗನಾಯಕ (Ranganayaka)"></option>
+        <option value="ಭಾರತೀಯ ಗೀತಾ (Bharatiya Geeta)"></option>
+        <option value="ಪಟವಿಧ್ವಂಸ (Patavidhwamsa)"></option>
+    </datalist>
+<br><br>
+    <h3>To order stationary things</h3>
+    <h6>Note: Orders of more than one quantity will be canceled.</h6>
+<br>
+<label for="Premium_Notebook">Premium Notebook:</label> 
+<input type="number" placeholder="Enter Quantity" name="Premium_Notebook" min="1"><br><br>
+
+<label for="Luxary_Ball_Pen">Luxury Ball Pen:</label> 
+<input type="number" placeholder="Enter Quantity" name="Luxary_Ball_Pen" min="1"><br><br>
+
+<label for="Colourful_Markers">Colorful Markers:</label> 
+<input type="number" placeholder="Enter Quantity" name="Colourful_Markers" min="1"><br><br>
+
+<label for="Soft_Eraser">Soft Eraser:</label> 
+<input type="number" placeholder="Enter Quantity" name="Soft_Eraser" min="1"><br><br>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const inputs = document.querySelectorAll("input[type='number']");
+            inputs.forEach(input => {
+                input.addEventListener("input", function () {
+                    this.value = this.value.replace(/[^0-9]/g, ''); // Remove non-numeric characters
+                });
+            });
+        });
+        </script>
+        
+
+
+
+<form id="f2" method="POST" action="/submit-order">
+<h3>Enter your details</h3>
+<label for="text">Name: </label>
+<input type="text" placeholder="Enter Your Name" name="Name" required>
+<br><br>
+<label for="text">Email Address: </label>
+<input type="text" placeholder="Enter Your Email Address" name="EmailAddress" required>
+<br><br>
+<label for="text">Address: </label>
+<input id="text" placeholder="Enter Your Address" name="Address" required>
+<br><br>
+<br><br>
+<input type="button" value="Book Now" onclick="submitOrder()">
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+function submitOrder() {
+    Swal.fire({
+        title: "Confirm Order",
+        text: "Are you sure you want to place this order?",
+        icon: "question",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, Order Now!"
+    }).then((result) => {
+        if (result.isConfirmed) {
+            setTimeout(() => {
+                Swal.fire({
+                    title: "Order Placed!",
+                    text: "Your order has been recorded. Thanks for ordering!",
+                    icon: "success",
+                    confirmButtonColor: "#3085d6",
+                    confirmButtonText: "OK"
+                }).then(() => {
+                    document.getElementById("f2").submit();
+                });
+            }, 500); 
+        }
+    });
+}
+
+    
+</script>
+</form>
+<h3><b>THANK YOU!.....</b></h3>
+</div>
+</body>
+</html>
+{% endblock %}
+
+
+

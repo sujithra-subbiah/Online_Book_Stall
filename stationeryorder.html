@@ -1,0 +1,120 @@
+{% extends "menu.html" %}
+{% block content %}
+{% load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stationery Sale</title>
+    <style>
+        body
+        {
+           background-color:#f4f4f9;
+          border-radius: 15px;
+        }
+        #orderForm 
+        {
+            display: none;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 300px;
+            background-color: red;
+         }
+         .button 
+         {
+            background-color:red;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+         .button:hover 
+        {
+            background-color:red;;
+        }
+        img{
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+        }
+        h1{
+            text-align: center;
+        }
+        /* Close Button */
+.close-btn{
+    position:absolute;
+   top:12px;
+    right:12px;
+    background:white;
+    border:none;
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    font-size:20px;
+    cursor:pointer;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.close-btn:hover{
+    background:blue;
+    color:white;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Stationery Sale</h1>
+    <p>Item: Premium Notebook</p>
+    <img  src="{% static '\notebook.jpg' %}"/>
+    <button id="addToCartButton1">Add to Cart</button>
+    <p>Item: Luxury Ball Pen</p>
+    <img src="{% static '\pen.jpg' %}"/>
+    <button id="addToCartButton2">Add to Cart</button>
+    <p>Item: Colorful Markers</p>
+    <img src="{% static '\markers.jpg' %}"/>
+    <button id="addToCartButton3">Add to Cart</button>
+    <p>Item: Soft Eraser</p>
+    <img src="{% static '\eraser.jpg' %}"/>
+    <button id="addToCartButton4">Add to Cart</button>
+
+    <div id="orderForm">
+        <h2>Place Your Order</h2>
+        <form action="/submit-order" method="POST">
+<label for="name">Name:</label><br>
+            <input type="text" id="name" name="name" required><br><br>
+
+            <label for="address">Address:</label><br>
+            <textarea id="address" name="address" required></textarea><br><br>
+
+<label for="quantity">Quantity:</label><br>
+            <input type="number" id="quantity" name="quantity" min="1" value="1" required><br><br>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("addToCartButton1").addEventListener("click", function () {
+            document.getElementById("orderForm").style.display = "block";
+        });
+        document.getElementById("addToCartButton2").addEventListener("click", function () {
+            document.getElementById("orderForm").style.display = "block";
+        });
+        document.getElementById("addToCartButton3").addEventListener("click", function () {
+            document.getElementById("orderForm").style.display = "block";
+        });
+        document.getElementById("addToCartButton4").addEventListener("click", function () {
+            document.getElementById("orderForm").style.display = "block";
+        });
+
+</script>
+</body>
+</html>
+{% endblock %}

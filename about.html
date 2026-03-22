@@ -1,0 +1,168 @@
+{% extends "menu.html" %}
+{% block content %}
+{% load static %}
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - Online Book Stall</title>
+
+<style>
+
+body{
+    background-color:#E6F7FF;
+    margin:5px;
+    border-radius:15px;
+}
+
+/* Headings */
+
+h1{
+    text-align:center;
+    font-weight:4000;
+    font-style:italic;
+    padding-top:25px;
+    padding-bottom:25px;
+    color:blue;
+}
+
+h2{
+    text-align:center;
+    color:black;
+}
+
+h4{
+    text-align:center;
+    color:blue;
+}
+
+/* Paragraph */
+
+p{
+    text-align:justify;
+    margin-bottom:20px;
+    color:black;
+    font-size:20px;
+}
+
+/* Container */
+
+.container{
+    background:white;
+    border:2px solid blue;
+}
+
+/* Team Section */
+
+.team{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-around;
+    gap:20px;
+}
+
+.team-member{
+    flex:1 1 calc(33.333% - 20px);
+    max-width:calc(33.333% - 20px);
+    text-align:center;
+    background:white;
+    padding:10px;
+    border-radius:8px;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+    border:2px solid blue;
+}
+
+.team-member img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    margin-bottom:10px;
+    border:2px solid blue;
+}
+
+.team-member h3{
+    margin:5px 0;
+    color:#333;
+}
+/* Close Button */
+.close-btn{
+    position:absolute;
+   top:12px;
+    right:12px;
+    background:white;
+    border:none;
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    font-size:20px;
+    cursor:pointer;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.close-btn:hover{
+    background:blue;
+    color:white;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>About Us</h1>
+
+<p>
+Welcome to our online book stall! We are passionate about bringing the joy of reading to book lovers around the globe. With a vast collection of books spanning multiple languages and genres, we aim to make literature accessible to everyone. Our mission is to foster a love for reading and support lifelong learning through our curated selection of books.
+</p>
+
+<p>
+Founded with the belief that books have the power to change lives, our team is dedicated to providing an exceptional shopping experience. Whether you are looking for the latest bestseller, a timeless classic, or educational materials, we have something for everyone. Plus, enjoy exclusive discounts and offers to make your reading journey even more delightful!
+</p>
+
+<h1>Meet Our Team</h1>
+
+<div class="team">
+
+<div class="team-member">
+<img src="{% static 'OTteam.jpg' %}">
+<h4>Operations Team</h4>
+<p>
+Purpose: Handles the core functions of the business, such as producing goods or delivering services. This team ensures the company’s primary activities run efficiently.
+Examples: Manufacturing, Logistics, Customer Service, Quality Control.
+</p>
+</div>
+
+<div class="team-member">
+<img src="{% static 'SMteam.jpg' %}">
+<h4>Sales and Marketing Team</h4>
+<p>
+Purpose: Focuses on driving revenue by attracting customers, building brand awareness, and ensuring the company’s products or services meet market demand.
+Examples: Sales Representatives, Digital Marketing, Advertising, Market Research.
+</p>
+</div>
+
+<div class="team-member">
+<img src="{% static 'STteam.jpg' %}">
+<h4>Support Team</h4>
+<p>
+Human Resources: Handles hiring, training, and employee relations.  
+Finance: Manages budgets, financial reports, and expenses.  
+IT Support: Maintains technology and system functionality.  
+Administration: Oversees office management and organizational coordination.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
+
+{% endblock %}

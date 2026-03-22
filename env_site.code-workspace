@@ -1,0 +1,11 @@
+{
+	"folders": [
+		{
+			"path": "../../.."
+		},
+		{
+			"path": "../../../../../django project2/envi_site"
+		}
+	],
+	"settings": {}
+}
